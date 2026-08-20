@@ -1,0 +1,95 @@
+# GPT系でtokenizerが公開されているのはGPT-5まで
+# GPT-5ではtokenizerとしてo200k_baseが用いられている
+GPT-5:
+  company: OpenAI
+  country: US
+  tokenizer:
+    backend: tiktoken
+    id: o200k_base
+
+# Gemini系でtokenizerが公開されているのはGemini 3.5 Flashまで
+# Gemini 3.5 FlashではGemma 4のtokenizerが用いられている
+# https://github.com/googleapis/python-genai/blob/v2.18.1/google/genai/_local_tokenizer_loader.py#L52
+Gemini 3.5:
+  company: Google
+  country: US
+  tokenizer:
+    backend: huggingface
+    id: google/gemma-4-E4B-it
+
+Nemotron 3:
+  company: NVIDIA
+  country: US
+  tokenizer:
+    backend: huggingface
+    id: nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-NVFP4
+
+Llama 4:
+  company: Meta
+  country: US
+  tokenizer:
+    backend: huggingface
+    id: unsloth/Llama-4-Maverick-17B-128E
+
+Qwen3.8:
+  company: Alibaba
+  country: CN
+  tokenizer:
+    backend: huggingface
+    id: Qwen/Qwen3.8-2.4T-A95B
+
+DeepSeek-V4:
+  company: DeepSeek
+  country: CN
+  tokenizer:
+    backend: huggingface
+    id: deepseek-ai/DeepSeek-V4-Pro
+
+GLM-5.2:
+  company: Z.ai
+  country: CN
+  tokenizer:
+    backend: huggingface
+    id: zai-org/GLM-5.2
+
+Kimi K3:
+  company: Moonshot AI
+  country: CN
+  tokenizer:
+    backend: huggingface
+    id: moonshotai/Kimi-K3
+
+PLaMo 3:
+  company: Preferred Networks
+  country: JP
+  tokenizer:
+    backend: huggingface
+    id: pfnet/plamo-3-nict-2604-31b-base
+
+LLM-jp-4:
+  company: LLM-jp
+  country: JP
+  tokenizer:
+    backend: huggingface
+    id: llm-jp/llm-jp-4-8b-instruct
+
+Mistral 3.5:
+  company: Mistral AI
+  country: FR
+  tokenizer:
+    backend: huggingface
+    id: mistralai/Mistral-Medium-3.5-128B
+
+Command A+:
+  company: Cohere
+  country: CA
+  tokenizer:
+    backend: huggingface
+    id: CohereLabs/command-a-plus-05-2026-bf16
+
+K-EXAONE 2.0:
+  company: LG
+  country: KR
+  tokenizer:
+    backend: huggingface
+    id: LGAI-EXAONE/K-EXAONE-2.0-750B-A37B

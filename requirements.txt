@@ -1,0 +1,11 @@
+datasets>=5.0,<6
+glasbey>=0.3,<0.4
+GlotScript>=2.0,<3
+matplotlib>=3.11,<4
+pandas>=3.0,<4
+Pillow>=12.3,<13
+PyYAML>=6.0,<7
+tiktoken>=0.14,<0.15
+torch>=2.13,<3
+tqdm>=4.70,<5
+transformers>=5.15,<6
