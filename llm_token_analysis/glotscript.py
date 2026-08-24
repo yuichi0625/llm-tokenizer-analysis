@@ -45,7 +45,7 @@ def _prepare_vocabulary(vocabulary: Iterable[str]) -> list[str]:
         if EXCLUDED_TOKEN_PATTERN.fullmatch(token):
             continue
 
-        # UTF-8としてデコードできなかった部分は文字種別を判定できないので落とす
+        # UTF-8としてデコードできなかった部分は文字体系を判定できないので落とす
         token = token.replace("�", "")
         # GlotScriptの出力は前処理後の文字列を基準にしているので、
         # 出力と文字列の対応が取れるように、先に前処理を施しておく

@@ -13,8 +13,8 @@ BIBLE_ZIP_FILE_URL = (
 )
 BIBLE_TEXT_FILE_MAPPING = {
     "AR-Arabic/svd.txt": "ar.txt",
-    "EN-English/asv.txt": "en.txt",
     "DE-German/luther_1912.txt": "de.txt",
+    "EN-English/asv.txt": "en.txt",
     "FR-French/epee.txt": "fr.txt",
     "JA-Japanese/kougo.txt": "ja.txt",
     "KO-Korean/korean.txt": "ko.txt",

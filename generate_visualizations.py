@@ -14,16 +14,16 @@ from llm_token_analysis.visualizations.token_count_scatter import (
     plot_token_count_scatter,
 )
 
-DATASET_DISPLAY_NAMES = {"bibles": "Bible", "flores_plus": "Flores+"}
+DATASET_DISPLAY_NAMES = {"bible": "Bible", "flores_plus": "Flores+"}
 
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser()
     parser.add_argument(
-        "--token-counts-dir",
-        "-t",
+        "--counts-dir",
+        "-c",
         type=pathlib.Path,
-        default=pathlib.Path(__file__).parent / "outputs" / "token_counts",
+        default=pathlib.Path(__file__).parent / "outputs" / "counts",
     )
     parser.add_argument(
         "--glotscript-results-dir",
@@ -61,8 +61,8 @@ def main() -> None:
         as_percentage=True,
     )
 
-    for token_counts_path in args.token_counts_dir.glob("*.tsv"):
-        file_stem = token_counts_path.stem
+    for token_counts_path in args.counts_dir.glob("token_counts_for_*.tsv"):
+        file_stem = token_counts_path.stem.replace("token_counts_for_", "")
         display_name = DATASET_DISPLAY_NAMES[file_stem]
 
         df = pd.read_csv(token_counts_path, sep="\t", index_col=0, engine="python")

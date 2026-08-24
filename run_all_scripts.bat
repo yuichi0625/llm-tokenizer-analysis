@@ -31,11 +31,11 @@ exit /b 1
 echo Running: %PYTHON_CMD% download_bibles.py
 %PYTHON_CMD% download_bibles.py || exit /b 1
 
-echo Running: %PYTHON_CMD% count_tokens.py --dataset=bibles
-%PYTHON_CMD% count_tokens.py --dataset=bibles || exit /b 1
+echo Running: %PYTHON_CMD% count_characters_and_tokens.py --dataset=bible
+%PYTHON_CMD% count_characters_and_tokens.py --dataset=bible || exit /b 1
 
-echo Running: %PYTHON_CMD% count_tokens.py --dataset=flores_plus
-%PYTHON_CMD% count_tokens.py --dataset=flores_plus || exit /b 1
+echo Running: %PYTHON_CMD% count_characters_and_tokens.py --dataset=flores_plus
+%PYTHON_CMD% count_characters_and_tokens.py --dataset=flores_plus || exit /b 1
 
 echo Running: %PYTHON_CMD% analyze_tokenizer_vocabularies.py
 %PYTHON_CMD% analyze_tokenizer_vocabularies.py || exit /b 1

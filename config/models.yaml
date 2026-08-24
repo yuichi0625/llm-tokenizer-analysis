@@ -73,7 +73,7 @@ LLM-jp-4:
     backend: huggingface
     id: llm-jp/llm-jp-4-8b-instruct
 
-Mistral 3.5:
+Mistral Medium 3.5:
   company: Mistral AI
   country: FR
   tokenizer:

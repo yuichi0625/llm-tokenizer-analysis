@@ -91,7 +91,7 @@ def plot_script_distribution(
         ax.set_ylabel("Percentage")
         ax.yaxis.set_major_formatter(PercentFormatter(1.0))
     else:
-        ax.set_ylabel("Proportionally allocated token count")
+        ax.set_ylabel("Fractional token count")
     ax.set_xlabel("Model")
     ax.grid(
         axis="y",
