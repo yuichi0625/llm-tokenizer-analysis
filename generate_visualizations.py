@@ -13,6 +13,9 @@ from llm_token_analysis.visualizations.token_count_heatmap import (
 from llm_token_analysis.visualizations.token_count_scatter import (
     plot_token_count_scatter,
 )
+from llm_token_analysis.visualizations.token_efficiency_scatter import (
+    plot_token_efficiency_scatter,
+)
 
 DATASET_DISPLAY_NAMES = {"bible": "Bible", "flores_plus": "Flores+"}
 
@@ -46,6 +49,11 @@ def main() -> None:
 
     model_configs = load_model_configs()
 
+    plot_token_efficiency_scatter(
+        args.counts_dir,
+        "Character Count vs. Characters per Token",
+        args.output_dir / "token_efficiency_scatter.png",
+    )
     plot_script_distribution(
         model_configs,
         args.glotscript_results_dir,

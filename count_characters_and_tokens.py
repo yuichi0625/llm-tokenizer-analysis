@@ -92,6 +92,18 @@ def _count_characters(texts_by_language: dict[str, list[str]]) -> dict[str, int]
     return character_counts_by_language
 
 
+def _count_utf8_bytes(texts_by_language: dict[str, list[str]]) -> dict[str, int]:
+    utf8_counts_by_language = {}
+    for language, texts in tqdm.tqdm(
+        texts_by_language.items(), desc="Counting UTF-8 bytes"
+    ):
+        utf8_counts_by_language[language] = sum(
+            len(text.encode("utf-8")) for text in texts
+        )
+
+    return utf8_counts_by_language
+
+
 def _count_tokens(
     model_configs: dict[str, ModelConfig],
     texts_by_language: dict[str, list[str]],
@@ -142,6 +154,14 @@ def main() -> None:
     character_counts_by_language = _count_characters(texts_by_language)
     pd.Series(character_counts_by_language).to_csv(
         args.output_dir / f"character_counts_for_{args.dataset}.tsv",
+        sep="\t",
+        header=False,
+        index=True,
+    )
+
+    utf8_counts_by_language = _count_utf8_bytes(texts_by_language)
+    pd.Series(utf8_counts_by_language).to_csv(
+        args.output_dir / f"utf8_byte_counts_for_{args.dataset}.tsv",
         sep="\t",
         header=False,
         index=True,
